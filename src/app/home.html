@@ -1,0 +1,23 @@
+<div class="container flex flex-col gap-1">
+  <h1>SQL Query Splitter</h1>
+  <div class="grid grid-cols-2 gap-1">
+    <div class="flex flex-col gap-1">
+      <textarea
+        [(ngModel)]="query"
+        placeholder="Enter your SQL query here..."
+        rows="10"
+        cols="50"
+      ></textarea>
+      <button (click)="splitQuery()">Split Query</button>
+    </div>
+    <div class="flex flex-col gap-1">
+      <h2>Result:</h2>
+      @for (result of results(); track $index) {
+      <div>
+        <pre>{{ result }}</pre>
+        <hr />
+      </div>
+      }
+    </div>
+  </div>
+</div>
